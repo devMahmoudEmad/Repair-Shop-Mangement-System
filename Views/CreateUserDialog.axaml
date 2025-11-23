@@ -1,0 +1,146 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:models="using:AbuEishaRepairShop.Desktop.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="600"
+             x:Class="AbuEishaRepairShop.Desktop.Views.CreateUserDialog"
+             x:DataType="vm:CreateUserDialogViewModel">
+
+    <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="30"
+            MaxWidth="500"
+            MinWidth="450">
+        <StackPanel Spacing="20">
+            <!-- Header -->
+            <TextBlock Text="إضافة مستخدم جديد / Add New User"
+                      FontSize="20"
+                      FontWeight="Bold"
+                      HorizontalAlignment="Center"
+                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+
+            <!-- User Information Form -->
+            <StackPanel Spacing="15">
+                <!-- Username -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="اسم المستخدم / Username *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding Username}"
+                            Watermark="أدخل اسم المستخدم / Enter username"
+                            IsEnabled="{Binding !IsLoading}"/>
+                    <TextBlock Text="{Binding UsernameError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasUsernameError}"/>
+                </StackPanel>
+
+                <!-- Full Name -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="الاسم الكامل / Full Name *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding FullName}"
+                            Watermark="أدخل الاسم الكامل / Enter full name"
+                            IsEnabled="{Binding !IsLoading}"/>
+                    <TextBlock Text="{Binding FullNameError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasFullNameError}"/>
+                </StackPanel>
+
+                <!-- Password -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="كلمة المرور / Password *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding Password}"
+                            PasswordChar="*"
+                            Watermark="أدخل كلمة المرور / Enter password"
+                            IsEnabled="{Binding !IsLoading}"/>
+                    <TextBlock Text="{Binding PasswordError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasPasswordError}"/>
+                </StackPanel>
+
+                <!-- Confirm Password -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="تأكيد كلمة المرور / Confirm Password *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding ConfirmPassword}"
+                            PasswordChar="*"
+                            Watermark="أعد إدخال كلمة المرور / Re-enter password"
+                            IsEnabled="{Binding !IsLoading}"/>
+                    <TextBlock Text="{Binding ConfirmPasswordError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasConfirmPasswordError}"/>
+                </StackPanel>
+
+                <!-- Role Selection -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="الصلاحية / Role *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <ComboBox ItemsSource="{Binding AvailableRoles}"
+                             SelectedItem="{Binding SelectedRole}"
+                             PlaceholderText="اختر الصلاحية / Select Role"
+                             IsEnabled="{Binding !IsLoading}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding RoleError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasRoleError}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Loading Indicator -->
+            <TextBlock Text="{Binding StatusMessage}"
+                      HorizontalAlignment="Center"
+                      Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                      FontStyle="Italic"
+                      IsVisible="{Binding IsLoading}"/>
+
+            <!-- Error Message -->
+            <Border Background="LightCoral"
+                   BorderBrush="Red"
+                   BorderThickness="1"
+                   CornerRadius="5"
+                   Padding="10"
+                   IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding ErrorMessage}"
+                          Foreground="White"
+                          TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Action Buttons -->
+            <StackPanel Orientation="Horizontal"
+                       HorizontalAlignment="Center"
+                       Spacing="15">
+                <Button Content="إنشاء / Create"
+                       Command="{Binding CreateUserCommand}"
+                       IsEnabled="{Binding CanCreateUser}"
+                       Background="Green"
+                       Foreground="White"
+                       Padding="25,10"
+                       MinWidth="100"/>
+                <Button Content="إلغاء / Cancel"
+                       Command="{Binding CancelCommand}"
+                       IsEnabled="{Binding !IsLoading}"
+                       Padding="25,10"
+                       MinWidth="100"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

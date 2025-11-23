@@ -1,0 +1,126 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AbuEishaRepairShop.Desktop.Controls.LoadingIndicator"
+             FlowDirection="RightToLeft">
+
+  <!-- Loading Overlay -->
+  <Border Background="#80000000" 
+          IsVisible="{Binding IsLoading}"
+          CornerRadius="8"
+          ZIndex="1000">
+    
+    <Grid HorizontalAlignment="Center" 
+          VerticalAlignment="Center">
+      
+      <!-- Loading Card -->
+      <Border Background="White"
+              CornerRadius="16"
+              Padding="30,25"
+              BoxShadow="0 8 32 0 #40000000"
+              MinWidth="300"
+              MaxWidth="400">
+        
+        <StackPanel Spacing="20">
+          
+          <!-- Loading Animation -->
+          <Grid HorizontalAlignment="Center">
+            
+            <!-- Animated Spinner -->
+            <Border Width="60" Height="60" 
+                    CornerRadius="30"
+                    Background="#4A90E2"
+                    IsVisible="{Binding IsProgressIndeterminate}">
+              <Border.RenderTransform>
+                <RotateTransform/>
+              </Border.RenderTransform>
+              <Border.Styles>
+                <Style Selector="Border">
+                  <Style.Animations>
+                    <Animation Duration="0:0:1.2" IterationCount="INFINITE">
+                      <KeyFrame Cue="0%">
+                        <Setter Property="RenderTransform">
+                          <RotateTransform Angle="0"/>
+                        </Setter>
+                      </KeyFrame>
+                      <KeyFrame Cue="100%">
+                        <Setter Property="RenderTransform">
+                          <RotateTransform Angle="360"/>
+                        </Setter>
+                      </KeyFrame>
+                    </Animation>
+                  </Style.Animations>
+                </Style>
+              </Border.Styles>
+              
+              <!-- Spinner Icon -->
+              <Viewbox Width="30" Height="30">
+                <Canvas Width="24" Height="24">
+                  <Path Fill="White" 
+                        Data="M12,4a8,8 0 0,1 7.89,6.7 1.53,1.53 0 0,0 1.49,1.3 1.5,1.5 0 0,0 1.48-1.75 11,11 0 0,0-21.72,0A1.5,1.5 0 0,0 2.62,12a1.53,1.53 0 0,0 1.49-1.3A8,8 0 0,1 12,4Z"/>
+                </Canvas>
+              </Viewbox>
+            </Border>
+
+            <!-- Progress Ring -->
+            <Border Width="60" Height="60"
+                    IsVisible="{Binding !IsProgressIndeterminate}">
+              <Grid>
+                <!-- Background Ring -->
+                <Border Width="60" Height="60"
+                        CornerRadius="30"
+                        BorderBrush="#E0E6ED"
+                        BorderThickness="4"/>
+                
+                <!-- Progress Ring -->
+                <Border Width="60" Height="60"
+                        CornerRadius="30"
+                        BorderBrush="#4A90E2"
+                        BorderThickness="4">
+                  <!-- TODO: Add progress ring implementation -->
+                </Border>
+                
+                <!-- Progress Text -->
+                <TextBlock Text="{Binding ProgressValue, StringFormat='{}{0:0}%'}"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           Foreground="#4A90E2"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            
+          </Grid>
+          
+          <!-- Loading Message -->
+          <TextBlock Text="{Binding LoadingMessage}"
+                     FontSize="16"
+                     FontWeight="SemiBold"
+                     Foreground="#2D3748"
+                     HorizontalAlignment="Center"
+                     TextAlignment="Center"
+                     TextWrapping="Wrap"
+                     MaxWidth="300"/>
+          
+          <!-- Progress Bar (for determinate progress) -->
+          <ProgressBar Value="{Binding ProgressValue}"
+                       Maximum="100"
+                       Height="8"
+                       CornerRadius="4"
+                       Background="#E2E8F0"
+                       Foreground="#4A90E2"
+                       IsVisible="{Binding !IsProgressIndeterminate}"
+                       IsIndeterminate="False"/>
+          
+          <!-- Progress Details -->
+          <TextBlock Text="{Binding ProgressValue, StringFormat='التقدم: {0:0}%'}"
+                     FontSize="12"
+                     Foreground="#718096"
+                     HorizontalAlignment="Center"
+                     IsVisible="{Binding !IsProgressIndeterminate}"/>
+                     
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+
+</UserControl>

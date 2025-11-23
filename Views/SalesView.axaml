@@ -1,0 +1,207 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="AbuEishaRepairShop.Desktop.Views.SalesView"
+             x:DataType="vm:SalesViewModel">
+
+  <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" Background="#F5F7FA">
+    <StackPanel Spacing="24" Margin="32,24" FlowDirection="RightToLeft">
+      <StackPanel.RenderTransform>
+        <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+      </StackPanel.RenderTransform>
+
+      <!-- Header -->
+      <StackPanel Spacing="8" HorizontalAlignment="Center">
+        <TextBlock Text="المبيعات والخدمات" FontSize="32" FontWeight="Bold" Foreground="#111827" TextAlignment="Center"/>
+        <TextBlock Text="عرض جميع المبيعات والخدمات المقدمة" FontSize="14" Foreground="#6B7280" TextAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Filter Buttons & Summary -->
+      <Border Background="White" CornerRadius="16" Padding="24" BoxShadow="0 2 8 0 #1A000000">
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+          <!-- Filter Buttons -->
+          <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="الفترة:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#475569"/>
+            <Button Command="{Binding FilterTodayCommand}" Padding="16,8" CornerRadius="8">
+              <TextBlock Text="اليوم" FontSize="13"/>
+            </Button>
+            <Button Command="{Binding FilterWeekCommand}" Padding="16,8" CornerRadius="8">
+              <TextBlock Text="هذا الأسبوع" FontSize="13"/>
+            </Button>
+            <Button Command="{Binding FilterMonthCommand}" Padding="16,8" CornerRadius="8">
+              <TextBlock Text="هذا الشهر" FontSize="13"/>
+            </Button>
+            <Button Command="{Binding FilterAllCommand}" Padding="16,8" CornerRadius="8">
+              <TextBlock Text="الكل" FontSize="13"/>
+            </Button>
+            <Button Command="{Binding RefreshCommand}" Padding="16,8" CornerRadius="8" Background="#059669" Foreground="White">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="🔄" FontSize="14"/>
+                <TextBlock Text="تحديث" FontSize="13"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+          <!-- Current Filter -->
+          <TextBlock Grid.Row="0" Grid.Column="1" 
+                     Text="{Binding DateFilter, StringFormat='الفترة الحالية: {0}'}" 
+                     FontSize="13" 
+                     Foreground="#64748B"
+                     VerticalAlignment="Center"
+                     Margin="12,0,0,0"/>
+
+          <!-- Summary -->
+          <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                  Background="#F0FDF4" 
+                  BorderBrush="#059669" 
+                  BorderThickness="2"
+                  CornerRadius="8" 
+                  Padding="16" 
+                  Margin="0,16,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="📊" FontSize="20" VerticalAlignment="Center"/>
+                <TextBlock Text="عدد المبيعات:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Sales.Count}" FontSize="18" FontWeight="Bold" Foreground="#059669" VerticalAlignment="Center"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="💰" FontSize="20" VerticalAlignment="Center"/>
+                <TextBlock Text="إجمالي المبيعات:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding TotalSales, StringFormat='{}{0:F2} جنيه'}" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           Foreground="#059669" 
+                           VerticalAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+
+      <!-- Sales List -->
+      <Border Background="White" CornerRadius="16" Padding="24" BoxShadow="0 2 8 0 #1A000000">
+        <StackPanel Spacing="16">
+          <TextBlock Text="قائمة المبيعات" FontSize="20" FontWeight="SemiBold" TextAlignment="Center"/>
+          
+          <!-- No Sales Message -->
+          <Border IsVisible="{Binding NoSales}" 
+                  Background="#F1F5F9" 
+                  CornerRadius="12" 
+                  Padding="40">
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+              <TextBlock Text="📭" FontSize="48" HorizontalAlignment="Center"/>
+              <TextBlock Text="لا توجد مبيعات في هذه الفترة" 
+                         FontSize="16" 
+                         FontWeight="SemiBold" 
+                         Foreground="#475569"
+                         HorizontalAlignment="Center"/>
+              <TextBlock Text="جرب تغيير الفترة الزمنية أو إضافة مبيعات جديدة" 
+                         FontSize="13" 
+                         Foreground="#64748B"
+                         HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Sales Table -->
+          <ScrollViewer MaxHeight="600" VerticalScrollBarVisibility="Auto" IsVisible="{Binding HasSales}">
+            <StackPanel>
+              <!-- Table Header -->
+              <Border Background="#F1F5F9" 
+                      BorderBrush="#E2E8F0" 
+                      BorderThickness="0,0,0,2" 
+                      Padding="16,12">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="1" Text="الوصف" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="2" Text="النوع" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="3" Text="السعر" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="4" Text="التاريخ" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="5" Text="" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                </Grid>
+              </Border>
+
+              <!-- Table Rows -->
+              <ItemsControl ItemsSource="{Binding Sales}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="16,12">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="60"/>
+                          <ColumnDefinition Width="200"/>
+                          <ColumnDefinition Width="150"/>
+                          <ColumnDefinition Width="150"/>
+                          <ColumnDefinition Width="200"/>
+                          <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" 
+                                   Text="{Binding Id}" 
+                                   FontWeight="SemiBold" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="#64748B"/>
+                        <TextBlock Grid.Column="1" 
+                                   Text="{Binding Description}" 
+                                   FontWeight="SemiBold" 
+                                   HorizontalAlignment="Center"/>
+                        <Border Grid.Column="2" 
+                                Background="#EFF6FF" 
+                                CornerRadius="6" 
+                                Padding="8,4"
+                                HorizontalAlignment="Center">
+                          <TextBlock Text="{Binding SaleType}" 
+                                     FontSize="12" 
+                                     Foreground="#1E40AF"
+                                     FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Grid.Column="3" 
+                                   Text="{Binding Price, StringFormat='{}{0:F2} جنيه'}" 
+                                   FontWeight="Bold"
+                                   Foreground="#059669"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" 
+                                   Text="{Binding CreatedAt, StringFormat='{}{0:yyyy/MM/dd HH:mm}'}" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="#64748B"/>
+                        <TextBlock Grid.Column="5" 
+                                   Text="" 
+                                   TextWrapping="Wrap"
+                                   FontSize="12"
+                                   Foreground="#64748B"
+                                   HorizontalAlignment="Right"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- Loading Indicator -->
+      <Border IsVisible="{Binding IsLoading}" 
+              Background="#80FFFFFF" 
+              CornerRadius="12" 
+              Padding="24">
+        <StackPanel Spacing="12" HorizontalAlignment="Center">
+          <TextBlock Text="⏳" FontSize="32" HorizontalAlignment="Center"/>
+          <TextBlock Text="جاري تحميل المبيعات..." 
+                     FontSize="14" 
+                     HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

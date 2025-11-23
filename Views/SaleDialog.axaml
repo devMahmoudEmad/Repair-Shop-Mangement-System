@@ -1,0 +1,36 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AbuEishaRepairShop.Desktop.Views.SaleDialog"
+        Width="420" Height="380"
+        WindowStartupLocation="CenterOwner"
+        Title="إضافة عملية بيع / خدمة"
+        FlowDirection="RightToLeft">
+  <Grid RowDefinitions="Auto,* ,Auto" Margin="16" >
+    <StackPanel Spacing="12">
+      <TextBlock Text="إضافة عملية بيع / خدمة" FontSize="20" FontWeight="Bold" />
+      <StackPanel Spacing="6">
+        <TextBlock Text="النوع" />
+        <ComboBox SelectedItem="{Binding SaleType}" PlaceholderText="اختر النوع">
+          <ComboBox.Items>
+            <x:String>قطعة غيار</x:String>
+            <x:String>خدمة شحن</x:String>
+            <x:String>أخرى</x:String>
+          </ComboBox.Items>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Spacing="6">
+        <TextBlock Text="الوصف" />
+        <TextBox Text="{Binding Description}" Watermark="مثال: بطارية سامسونج A10" />
+      </StackPanel>
+      <StackPanel Spacing="6">
+        <TextBlock Text="السعر" />
+        <TextBox Text="{Binding Price}" />
+      </StackPanel>
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,16,0,0">
+      <Button Content="حفظ" Width="140" Background="#2563EB" Foreground="White" Command="{Binding SaveCommand}"/>
+      <Button Content="إلغاء" Width="120" Command="{Binding CancelCommand}"/>
+    </StackPanel>
+  </Grid>
+</Window>

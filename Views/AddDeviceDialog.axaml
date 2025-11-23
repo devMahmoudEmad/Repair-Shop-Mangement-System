@@ -1,0 +1,82 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+        x:Class="AbuEishaRepairShop.Desktop.Views.AddDeviceDialog"
+        x:DataType="vm:AddDeviceDialogViewModel"
+        Title="إضافة جهاز جديد"
+        Width="560" Height="640"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource ArabicFontFamily}">
+
+  <Window.Resources>
+    <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+  </Window.Resources>
+
+  <ScrollViewer>
+    <Border Padding="20">
+      <StackPanel Spacing="12">
+        <TextBlock Text="إضافة جهاز جديد" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+        <!-- Error message -->
+        <Border Background="Red" CornerRadius="5" Padding="8" IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}">
+          <TextBlock Text="{Binding ErrorMessage}" Foreground="White" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Device number with generator -->
+        <StackPanel Spacing="6">
+          <TextBlock Text="رقم التذكرة"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="10"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="10"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding TicketNumber}" Watermark="سيتم إنشاؤه تلقائياً"/>
+            <Button Grid.Column="2" Content="إنشاء رقم" Command="{Binding GenerateNumberCommand}"/>
+            <Button Grid.Column="4" Content="تحقق من الرقم" Command="{Binding CheckNumberAvailabilityCommand}"/>
+          </Grid>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="اسم العميل"/>
+          <TextBox Text="{Binding CustomerName}"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="رقم التليفون"/>
+          <TextBox Text="{Binding CustomerPhone}"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="نوع الجهاز"/>
+          <TextBox Text="{Binding DeviceType}"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="المشكلة المبلغ عنها"/>
+          <TextBox Text="{Binding ReportedIssue}" AcceptsReturn="True" Height="100" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="ملاحظات إضافية"/>
+          <TextBox Text="{Binding DeviceNotes}" AcceptsReturn="True" Height="80" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid Margin="0,10,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="حفظ" Command="{Binding SaveCommand}" Background="Green" Foreground="White" Padding="12,8"/>
+          <Button Grid.Column="2" Content="إلغاء" Command="{Binding CancelCommand}" Background="Gray" Foreground="White" Padding="12,8"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</Window>

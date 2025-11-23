@@ -1,0 +1,419 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:models="using:AbuEishaRepairShop.Desktop.Models"
+             xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="AbuEishaRepairShop.Desktop.Views.DeviceManagementView"
+             x:DataType="vm:DeviceManagementViewModel"
+             FlowDirection="RightToLeft"
+             x:Name="DeviceView">
+
+    <UserControl.Resources>
+        <converters:StatusColorConverter x:Key="StatusColorConverter"/>
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+        <converters:BoolToPaymentTextConverter x:Key="BoolToPaymentTextConverter"/>
+        <converters:BoolToPaymentColorConverter x:Key="BoolToPaymentColorConverter"/>
+        <converters:DecimalToVisibilityConverter x:Key="DecimalToVisibilityConverter"/>
+        <converters:PaymentStatusToColorConverter x:Key="PaymentStatusToColorConverter"/>
+        <converters:BooleanNegationConverter x:Key="Not"/>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Responsive Grid Styles -->
+        <Style Selector="Grid.responsive-form">
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <!-- Mobile/Small Screen Styles -->
+        <Style Selector=":is(UserControl)[MaxWidth=800] Grid.responsive-form Grid.ColumnDefinitions ColumnDefinition">
+            <Setter Property="Width" Value="*"/>
+        </Style>
+
+        <!-- Responsive Button Styles -->
+        <Style Selector="Button.responsive-filter">
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+
+        <!-- Responsive Text Styles -->
+        <Style Selector="TextBlock.responsive-header">
+            <Setter Property="FontSize" Value="24"/>
+        </Style>
+
+        <Style Selector=":is(UserControl)[MaxWidth=600] TextBlock.responsive-header">
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+
+        <!-- Device Card Responsive Styles -->
+        <Style Selector="Grid.device-grid">
+            <Setter Property="MinWidth" Value="700"/>
+        </Style>
+
+        <Style Selector=":is(UserControl)[MaxWidth=1000] Grid.device-grid">
+            <Setter Property="MinWidth" Value="600"/>
+        </Style>
+
+        <Style Selector=":is(UserControl)[MaxWidth=800] Grid.device-grid">
+            <Setter Property="MinWidth" Value="500"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="20" Margin="20" MinWidth="400">
+            <!-- Header with Stats -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20">
+                <StackPanel Spacing="15">
+                    <StackPanel Orientation="Horizontal" Spacing="15" HorizontalAlignment="Center">
+                        <TextBlock Text="📱" 
+                                   FontSize="24" 
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="مركز صيانة أبو عيشه - إدارة الأجهزة"
+                                  FontSize="24"
+                                  FontWeight="Bold"
+                                  Foreground="#1565C0"
+                                  Classes="responsive-header"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <!-- Quick Stats - Responsive Grid -->
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <Grid MinWidth="400">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="120"/>
+                                <ColumnDefinition Width="*" MinWidth="120"/>
+                                <ColumnDefinition Width="*" MinWidth="120"/>
+                                <ColumnDefinition Width="*" MinWidth="120"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Border Grid.Column="0" Background="Orange" CornerRadius="5" Padding="10" Margin="5">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding PendingCount}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="في الانتظار" FontSize="12" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <Border Grid.Column="1" Background="Blue" CornerRadius="5" Padding="10" Margin="5">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding InProgressCount}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="قيد العمل" FontSize="12" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <Border Grid.Column="2" Background="Green" CornerRadius="5" Padding="10" Margin="5">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding ReadyCount}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="جاهز" FontSize="12" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <Border Grid.Column="3" Background="Purple" CornerRadius="5" Padding="10" Margin="5">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding DeliveredTodayCount}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="مُسلم اليوم" FontSize="12" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- Add Device (simple) -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="إضافة جهاز جديد" FontSize="18" FontWeight="SemiBold"/>
+                    <Button Content="فتح نافذة إضافة جهاز" Command="{Binding AddDeviceCommand}" HorizontalAlignment="Stretch" Padding="20,12" Background="#10B981" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Quick Filter Buttons -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="15">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="فلترة سريعة / Quick Filters" FontWeight="SemiBold" FontSize="14"/>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="10" MinWidth="400">
+                            <Button Content="الكل / All" Command="{Binding ShowAllCommand}" Padding="12,6" MinWidth="100"/>
+                            <Button Content="معلق / Pending" Command="{Binding ShowPendingCommand}" Background="Orange" Foreground="White" Padding="12,6" MinWidth="100"/>
+                            <Button Content="قيد العمل / In Progress" Command="{Binding ShowInProgressCommand}" Background="Blue" Foreground="White" Padding="12,6" MinWidth="120"/>
+                            <Button Content="جاهز / Ready" Command="{Binding ShowReadyCommand}" Background="Green" Foreground="White" Padding="12,6" MinWidth="100"/>
+                            <Button Content="مُسلم / Delivered" Command="{Binding ShowDeliveredCommand}" Background="Purple" Foreground="White" Padding="12,6" MinWidth="100"
+                                    IsVisible="{Binding IsAdmin}"/>
+                            <Button Content="متأخرة / Overdue" Command="{Binding ShowOverdueCommand}" Background="#BE185D" Foreground="White" Padding="12,6" MinWidth="120"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- Search Section -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="البحث / Search" FontSize="16" FontWeight="SemiBold"/>
+                    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="الاسم" FontSize="12"/>
+                            <TextBox Text="{Binding SearchName}" Watermark="ابحث بالاسم"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="الهاتف" FontSize="12"/>
+                            <TextBox Text="{Binding SearchPhone}" Watermark="ابحث برقم الهاتف"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="رقم الفاتورة" FontSize="12"/>
+                            <TextBox Text="{Binding SearchInvoiceNumber}" Watermark="ابحث برقم الفاتورة"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3">
+                            <TextBlock Text="رقم الجهاز" FontSize="12"/>
+                            <TextBox Text="{Binding SearchDeviceNumber}" Watermark="ابحث برقم الجهاز"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="مسح الفلاتر" Command="{Binding ClearFiltersCommand}"/>
+                        <Button Content="تحديث" Command="{Binding RefreshCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Status Message -->
+            <Border Background="LightBlue" 
+                   CornerRadius="5" 
+                   Padding="15"
+                   IsVisible="{Binding HasStatusMessage}">
+                <TextBlock Text="{Binding StatusMessage}" 
+                          FontWeight="SemiBold"
+                          HorizontalAlignment="Center"/>
+            </Border>
+
+            <!-- Devices List -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="قائمة الأجهزة / Devices List"
+                              FontSize="16"
+                              FontWeight="SemiBold"/>
+                    
+                    <!-- pagination controls -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                        <Button Content="السابق" Command="{Binding PrevPageCommand}"/>
+                        <TextBlock Text="{Binding CurrentPageIndex, StringFormat='الصفحة {0}', Converter={StaticResource AddOneConverter}}"/>
+                        <TextBlock Text="{Binding TotalPages, StringFormat='من {0}'}"/>
+                        <Button Content="التالي" Command="{Binding NextPageCommand}"/>
+                    </StackPanel>
+
+                    <!-- Devices Table -->
+                    <ScrollViewer MaxHeight="500" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding FilteredDevices}" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="models:Device">
+                                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" 
+                                           BorderThickness="0,0,0,1" 
+                                           Padding="15"
+                                           Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+                                        <Grid MinWidth="700" Classes="device-grid">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- Main Device Info - Responsive Grid -->
+                                            <Grid Grid.Row="0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="100" MinWidth="80"/>
+                                                    <ColumnDefinition Width="150" MinWidth="120"/>
+                                                    <ColumnDefinition Width="120" MinWidth="100"/>
+                                                    <ColumnDefinition Width="150" MinWidth="120"/>
+                                                    <ColumnDefinition Width="120" MinWidth="100"/>
+                                                    <ColumnDefinition Width="100" MinWidth="80"/>
+                                                    <ColumnDefinition Width="120" MinWidth="100"/>
+                                                    <ColumnDefinition Width="*" MinWidth="150"/>
+                                                </Grid.ColumnDefinitions>
+                                                
+                                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                                    <TextBlock Text="الطلب #" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding TicketNumber}" FontWeight="Bold" FontSize="14"
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                              TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                                    <TextBlock Text="العميل" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding CustomerName}" FontWeight="SemiBold"
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                              TextTrimming="CharacterEllipsis"
+                                                              ToolTip.Tip="{Binding CustomerName}" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding CustomerPhone}" FontSize="12" Opacity="0.8"
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                              TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                                    <TextBlock Text="الحالة" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <Border Background="{Binding Status, Converter={StaticResource StatusColorConverter}}" 
+                                                           CornerRadius="3" Padding="6,3">
+                                                        <TextBlock Text="{Binding Status}" Foreground="White" FontWeight="SemiBold" 
+                                                                  HorizontalAlignment="Center" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                
+                                                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                                    <TextBlock Text="الفني" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding AssignedTechnicianName}" FontWeight="SemiBold"
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                              TextTrimming="CharacterEllipsis"
+                                                              ToolTip.Tip="{Binding AssignedTechnicianName}" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                                                    <TextBlock Text="تاريخ الاستلام" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding ReceivedDate, StringFormat=yyyy-MM-dd}" FontSize="12"
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <StackPanel Grid.Column="5" HorizontalAlignment="Center">
+                                                    <TextBlock Text="رقم الفاتورة" FontSize="10" Opacity="0.7" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding InvoiceId}" FontSize="12" 
+                                                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <!-- Cost and Payment Info -->
+                                                <StackPanel Grid.Column="6" HorizontalAlignment="Center">
+                                                    <TextBlock Text="التكلفة / الدفع" FontSize="10" Opacity="0.7" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                                                    <StackPanel HorizontalAlignment="Center">
+                                                        <TextBlock Text="{Binding Cost, Converter={StaticResource DecimalToEgpConverter}}" FontSize="12" FontWeight="SemiBold"
+                                                                  Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                                  IsVisible="{Binding Cost, Converter={StaticResource DecimalToVisibilityConverter}}"
+                                                                  HorizontalAlignment="Center"/>
+                                                        <Border Background="{Binding PaymentStatus, Converter={StaticResource PaymentStatusToColorConverter}}" 
+                                                               CornerRadius="3" Padding="3,2" Margin="0,2,0,0"
+                                                               IsVisible="{Binding Cost, Converter={StaticResource DecimalToVisibilityConverter}}">
+                                                            <TextBlock Text="{Binding PaymentStatusDisplay}" 
+                                                                      Foreground="White" FontSize="9" HorizontalAlignment="Center"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                                
+                                                <!-- Quick Actions -->
+                                                <ScrollViewer Grid.Column="7" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                                    <Grid MinWidth="160">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        
+                                                        <!-- First Row -->
+                                                        <Button Grid.Row="0" Grid.Column="0"
+                                                               Content="بدء العمل" 
+                                                               Command="{Binding $parent[UserControl].DataContext.MarkInProgressCommand}"
+                                                               CommandParameter="{Binding}"
+                                                               ToolTip.Tip="بدء العمل على الجهاز"
+                                                               Background="Orange"
+                                                               Foreground="White"
+                                                               Padding="6,3" FontSize="9" MinWidth="50" FontWeight="SemiBold"
+                                                               Margin="1"/>
+                                                        <Button Grid.Row="0" Grid.Column="1"
+                                                               Content="جاهز" 
+                                                               Command="{Binding $parent[UserControl].DataContext.MarkReadyForDeliveryCommand}"
+                                                               CommandParameter="{Binding}"
+                                                               ToolTip.Tip="جاهز للتسليم - تحديد التكلفة"
+                                                               Background="Green"
+                                                               Foreground="White"
+                                                               Padding="6,3" FontSize="9" MinWidth="50" FontWeight="SemiBold"
+                                                               Margin="1"/>
+                                                        
+                                                        <!-- Second Row -->
+                                                        <Button Grid.Row="1" Grid.Column="0"
+                                                               Content="دفع" 
+                                                               Command="{Binding $parent[UserControl].DataContext.ProcessPaymentForDeviceCommand}"
+                                                               CommandParameter="{Binding}"
+                                                               ToolTip.Tip="معالجة دفعة مالية"
+                                                               Background="Blue"
+                                                               Foreground="White"
+                                                               Padding="6,3" FontSize="9" MinWidth="50" FontWeight="SemiBold"
+                                                               Margin="1"/>
+                                                        <Button Grid.Row="1" Grid.Column="1"
+                                                               Content="تسليم" 
+                                                               Command="{Binding $parent[UserControl].DataContext.MarkDeliveredCommand}"
+                                                               CommandParameter="{Binding}"
+                                                               ToolTip.Tip="تسليم الجهاز للعميل"
+                                                               Background="Purple"
+                                                               Foreground="White"
+                                                               Padding="6,3" FontSize="9" FontWeight="SemiBold"
+                                                               Margin="1"/>
+                                                        
+                                                        <!-- Third Row - Delete Button -->
+                                                        <Button Grid.Row="2" Grid.ColumnSpan="2"
+                                                               Content="🗑️ حذف / Delete" 
+                                                               Command="{Binding $parent[UserControl].DataContext.DeleteDeviceWithParamCommand}"
+                                                               CommandParameter="{Binding}"
+                                                               ToolTip.Tip="حذف الجهاز نهائياً من النظام (للعملاء الذين لا يريدون الإصلاح)"
+                                                               Background="Red"
+                                                               Foreground="White"
+                                                               Padding="6,3" FontSize="9" FontWeight="SemiBold"
+                                                               Margin="1,3,1,1"
+                                                               HorizontalContentAlignment="Center"/>
+                                                    </Grid>
+                                                </ScrollViewer>
+                                            </Grid>
+                                            
+                                            <!-- Issue Description and Notes -->
+                                            <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                                                <TextBlock Text="المشكلة المبلغة:" FontSize="10" Opacity="0.7"/>
+                                                <TextBlock Text="{Binding ReportedIssue}" TextWrapping="Wrap" FontSize="12"
+                                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                                
+                                                <TextBlock Text="ملاحظات الجهاز:" FontSize="10" Opacity="0.7" Margin="0,5,0,0"
+                                                          IsVisible="{Binding DeviceNotes, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                                <TextBlock Text="{Binding DeviceNotes}" TextWrapping="Wrap" FontSize="12" 
+                                                          Opacity="0.8" 
+                                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                          IsVisible="{Binding DeviceNotes, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                                
+                                                <TextBlock Text="ملاحظات العمل:" FontSize="10" Opacity="0.7" Margin="0,5,0,0"
+                                                          IsVisible="{Binding WorkInProgressNotes, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                                <TextBlock Text="{Binding WorkInProgressNotes}" TextWrapping="Wrap" FontSize="12" 
+                                                          Opacity="0.8" Foreground="Blue"
+                                                          IsVisible="{Binding WorkInProgressNotes, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    
+                    <!-- No devices message -->
+                    <TextBlock Text="لا توجد أجهزة"
+                              HorizontalAlignment="Center"
+                              FontStyle="Italic"
+                              Foreground="Gray"
+                              IsVisible="{Binding HasFilteredDevices, Converter={StaticResource Not}}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

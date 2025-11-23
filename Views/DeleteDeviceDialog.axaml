@@ -1,0 +1,164 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+        x:Class="AbuEishaRepairShop.Desktop.Views.DeleteDeviceDialog"
+        x:DataType="vm:DeleteDeviceDialogViewModel"
+        Title="حذف الجهاز"
+        MinWidth="450" MinHeight="400"
+        Width="550" Height="550"
+        MaxWidth="700" MaxHeight="750"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource ArabicFontFamily}">
+
+    <Window.Resources>
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+    </Window.Resources>
+
+    <ScrollViewer>
+        <Border Padding="20" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+            <StackPanel Spacing="20">
+                <!-- Header -->
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                        <Image Source="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png" 
+                               Width="24" Height="24" 
+                               VerticalAlignment="Center"/>
+                        <TextBlock Text="حذف الجهاز نهائيا" 
+                                  FontSize="18" FontWeight="Bold" 
+                                  HorizontalAlignment="Center"
+                                  Foreground="Red"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Device Info -->
+                <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                       CornerRadius="5" Padding="15">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="معلومات الجهاز اللي هتحذفه" FontWeight="SemiBold"
+                                  Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        
+                        <TextBlock Text="{Binding DeviceInfo}" FontSize="14" FontWeight="SemiBold"
+                                  Foreground="Blue" HorizontalAlignment="Center"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock Grid.Row="0" Grid.Column="0" FontSize="12"
+                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+                                <Run Text="العميل: " FontWeight="SemiBold"/>
+                                <Run Text="{Binding Device.CustomerName}"/>
+                            </TextBlock>
+                            
+                            <TextBlock Grid.Row="0" Grid.Column="1" FontSize="12"
+                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+                                <Run Text="التليفون: " FontWeight="SemiBold"/>
+                                <Run Text="{Binding Device.CustomerPhone}"/>
+                            </TextBlock>
+                            
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" FontSize="12"
+                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                      TextWrapping="Wrap">
+                                <Run Text="المشكلة: " FontWeight="SemiBold"/>
+                                <Run Text="{Binding Device.ReportedIssue}"/>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Warning Message -->
+                <Border Background="Red" CornerRadius="5" Padding="15">
+                    <TextBlock Text="{Binding WarningMessage}" 
+                              FontSize="12" FontWeight="SemiBold"
+                              Foreground="White"
+                              TextWrapping="Wrap"
+                              HorizontalAlignment="Center"/>
+                </Border>
+
+                <!-- Reason Input -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="ليه عايز تحذفه (لازم 10 حروف عل الاقل)" 
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    
+                    <TextBox Text="{Binding Reason}" 
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            MinHeight="80"
+                            MaxHeight="150"
+                            Watermark="مثال: اتلغى او عميل مش عايز اصلاح"
+                            FontSize="12"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                    
+                    <TextBlock FontSize="11" 
+                              Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                        <Run Text="عدد الحروف: "/>
+                        <Run Text="{Binding Reason.Length}"/>
+                        <Run Text=" (لازم 10 عل الاقل)"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Confirmation Checkbox -->
+                <CheckBox IsChecked="{Binding ConfirmDeletion}"
+                         FontSize="12" FontWeight="SemiBold"
+                         Foreground="Red">
+                    <TextBlock TextWrapping="Wrap">
+                        فاهم ان مش هقدر ارجع الجهاز دا تاني
+                    </TextBlock>
+                </CheckBox>
+
+                <!-- Final Warning -->
+                <Border Background="Orange" CornerRadius="5" Padding="12"
+                       IsVisible="{Binding ConfirmDeletion}">
+                    <TextBlock FontSize="11" FontWeight="SemiBold"
+                              Foreground="White"
+                              TextWrapping="Wrap"
+                              HorizontalAlignment="Center">
+                        تحذير اخير: مش هتقدر ترجع الجهاز تاني!
+                    </TextBlock>
+                </Border>
+
+                <!-- Buttons -->
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                           Content="احذف نهائيا"
+                           Command="{Binding DeleteDeviceCommand}"
+                           Background="Red"
+                           Foreground="White"
+                           Padding="15,12"
+                           FontWeight="SemiBold"
+                           FontSize="14"
+                           HorizontalContentAlignment="Center"
+                           CornerRadius="5"/>
+
+                    <Button Grid.Column="2"
+                           Content="إلغاء"
+                           Command="{Binding CancelCommand}"
+                           Background="Gray"
+                           Foreground="White"
+                           Padding="15,12"
+                           FontWeight="SemiBold"
+                           FontSize="14"
+                           HorizontalContentAlignment="Center"
+                           CornerRadius="5"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>

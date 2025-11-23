@@ -1,0 +1,227 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="700"
+x:Class="AbuEishaRepairShop.Desktop.Views.DeliveryConfirmationDialog"
+x:DataType="vm:DeliveryConfirmationDialogViewModel"
+Title="تأكيد التسليم"
+Width="700" Height="750"
+MinWidth="650" MinHeight="650"
+WindowStartupLocation="CenterOwner"
+CanResize="True"
+Icon="/Assets/img/logo2.png"
+Classes="dialog">
+
+  <Window.Styles>
+    <Style Selector="Border.section">
+      <Setter Property="Background" Value="#F8FAFC"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20"/>
+      <Setter Property="Margin" Value="0,0,0,16"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#475569"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="Foreground" Value="#1E293B"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="LineHeight" Value="22"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="32" RowDefinitions="Auto,*,Auto">
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Spacing="16" Margin="0,0,0,24">
+      <TextBlock Text="تأكيد تسليم الجهاز" 
+                 FontSize="24" 
+                 FontWeight="Bold" 
+                 HorizontalAlignment="Center"
+                 Foreground="#1E293B"/>
+      <TextBlock Text="يرجى مراجعة المعلومات وتأكيد التسليم"
+                 FontSize="14"
+                 HorizontalAlignment="Center"
+                 Foreground="#64748B"/>
+      
+      <!-- Payment Status at Top -->
+      <Border Background="{Binding IsFullyPaid, Converter={StaticResource BoolToPaymentColorConverter}}" 
+              CornerRadius="10" 
+              Padding="20"
+              BorderBrush="{Binding IsFullyPaid, Converter={StaticResource BoolToPaymentColorConverter}}"
+              BorderThickness="2">
+        <StackPanel Spacing="10" HorizontalAlignment="Center">
+          <TextBlock HorizontalAlignment="Center" FontSize="15" Foreground="#475569">
+            <Run Text="المتبقي: "/>
+            <Run Text="{Binding Device.RemainingAmount, StringFormat='{}{0:F2} جنيه'}" FontWeight="Bold"/>
+          </TextBlock>
+          <TextBlock Text="{Binding PaymentStatusText}" 
+                     FontSize="18"
+                     FontWeight="Bold"
+                     HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+      
+      <!-- Payment Warning if not fully paid -->
+      <Border Background="#FEF2F2" 
+              BorderBrush="#DC2626" 
+              BorderThickness="2"
+              CornerRadius="10" 
+              Padding="16"
+              IsVisible="{Binding !IsFullyPaid}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="⚠️ تنبيه" FontSize="16" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Center"/>
+          <TextBlock Text="لا يمكن تسليم الجهاز قبل سداد كامل المبلغ" 
+                     FontSize="14"
+                     TextWrapping="Wrap"
+                     HorizontalAlignment="Center"
+                     Foreground="#991B1B"/>
+        </StackPanel>
+      </Border>
+      
+      <!-- Print Invoice Option - Moved to Top -->
+      <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="2" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="خيارات الطباعة" FontWeight="SemiBold" FontSize="16" Foreground="#475569" HorizontalAlignment="Center"/>
+          <CheckBox IsChecked="{Binding PrintInvoice}"
+                    IsEnabled="{Binding IsFullyPaid}"
+                    HorizontalAlignment="Center"
+                    FontSize="14">
+            <TextBlock TextWrapping="Wrap" HorizontalAlignment="Center">
+              <Run Text="طباعة الفاتورة قبل التسليم" FontWeight="SemiBold" FontSize="14"/>
+              <LineBreak/>
+              <Run Text="سيتم فتح الفاتورة بصيغة PDF تلقائياً" FontSize="13" Foreground="#64748B"/>
+            </TextBlock>
+          </CheckBox>
+          
+          <StackPanel Spacing="6" IsVisible="{Binding PrintInvoice}">
+            <TextBlock Text="📄 معلومات الفاتورة:" FontSize="13" Foreground="#475569" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock FontSize="12" Foreground="#64748B" TextWrapping="Wrap" TextAlignment="Center" LineHeight="20">
+              • سيتم حفظ الفاتورة في مجلد Invoices
+              <LineBreak/>
+              • تتضمن الفاتورة: بيانات العميل، تفاصيل الإصلاح، المدفوعات
+              <LineBreak/>
+              • الضمان: 3 شهور من تاريخ الاستلام
+            </TextBlock>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <!-- Content -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16">
+        
+        <!-- Device Info Section -->
+        <Border Classes="section">
+          <StackPanel Spacing="10">
+            <TextBlock Text="معلومات الجهاز" Classes="label"/>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="value">
+                <Run Text="رقم التذكرة: " FontWeight="SemiBold"/>
+                <Run Text="{Binding Device.TicketNumber}"/>
+              </TextBlock>
+              <TextBlock Classes="value">
+                <Run Text="العميل: " FontWeight="SemiBold"/>
+                <Run Text="{Binding Device.CustomerName}"/>
+              </TextBlock>
+              <TextBlock Classes="value">
+                <Run Text="الهاتف: " FontWeight="SemiBold"/>
+                <Run Text="{Binding Device.CustomerPhone}"/>
+              </TextBlock>
+              <TextBlock Classes="value">
+                <Run Text="نوع الجهاز: " FontWeight="SemiBold"/>
+                <Run Text="{Binding Device.DeviceType}"/>
+              </TextBlock>
+              <TextBlock Classes="value" TextWrapping="Wrap">
+                <Run Text="المشكلة: " FontWeight="SemiBold"/>
+                <Run Text="{Binding Device.ReportedIssue}"/>
+              </TextBlock>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Notes Section -->
+        <Border Classes="section" Background="#EFF6FF" IsVisible="{Binding Device.FinalNotes, Converter={StaticResource StringNotEmptyConverter}}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="ملاحظات نهائية" Classes="label" Foreground="#1E40AF"/>
+            <TextBlock Text="{Binding Device.FinalNotes}" 
+                       TextWrapping="Wrap"
+                       Classes="value"
+                       LineHeight="22"/>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Actions -->
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" Margin="0,24,0,0">
+      <Button Grid.Column="1"
+              Content="إلغاء"
+              Command="{Binding CancelCommand}"
+              IsEnabled="{Binding !IsProcessing}"
+              Width="120"
+              Height="44"
+              FontSize="15"
+              Margin="0,0,16,0"
+              Padding="16,10"/>
+      
+      <Button Grid.Column="2"
+              Command="{Binding DeliverCommand}"
+              IsEnabled="{Binding IsFullyPaid}"
+              Width="160"
+              Height="44"
+              FontSize="15"
+              Padding="16,10">
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+          <TextBlock Text="✅" FontSize="16" IsVisible="{Binding !IsProcessing}"/>
+          <TextBlock Text="⏳" FontSize="16" IsVisible="{Binding IsProcessing}"/>
+          <TextBlock Text="تسليم الجهاز" IsVisible="{Binding !IsProcessing}"/>
+          <TextBlock Text="جاري التسليم..." IsVisible="{Binding IsProcessing}"/>
+        </StackPanel>
+        <Button.Styles>
+          <Style Selector="Button">
+            <Setter Property="Background" Value="#059669"/>
+            <Setter Property="Foreground" Value="White"/>
+          </Style>
+          <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#047857"/>
+          </Style>
+          <Style Selector="Button:disabled">
+            <Setter Property="Background" Value="#CBD5E1"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+          </Style>
+        </Button.Styles>
+      </Button>
+    </Grid>
+
+    <!-- Loading Overlay -->
+    <Border Grid.RowSpan="3" 
+            Background="#80000000" 
+            IsVisible="{Binding IsProcessing}"
+            ZIndex="100">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+        <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center"/>
+        <TextBlock Text="جاري تسليم الجهاز..." 
+                   FontSize="16" 
+                   Foreground="White"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding PrintInvoice, Converter={StaticResource BoolToPaymentTextConverter}}" 
+                   FontSize="13" 
+                   Foreground="#E2E8F0"
+                   HorizontalAlignment="Center"
+                   IsVisible="{Binding PrintInvoice}">
+          <TextBlock.Styles>
+            <Style Selector="TextBlock">
+              <Setter Property="Text" Value="وطباعة الفاتورة..."/>
+            </Style>
+          </TextBlock.Styles>
+        </TextBlock>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

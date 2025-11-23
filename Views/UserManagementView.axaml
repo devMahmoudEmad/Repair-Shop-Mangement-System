@@ -1,0 +1,166 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:models="using:AbuEishaRepairShop.Desktop.Models"
+             xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+             x:Class="AbuEishaRepairShop.Desktop.Views.UserManagementView"
+             x:DataType="vm:UserManagementViewModel">
+
+    <UserControl.Resources>
+        <converters:BooleanNegationConverter x:Key="Not"/>
+        <converters:UserRoleToTextConverter x:Key="RoleTextConverter"/>
+        <converters:UserRoleToColorConverter x:Key="RoleColorConverter"/>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <StackPanel Spacing="25" Margin="25">
+            <!-- Header -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0"
+                          Text="إدارة المستخدمين / User Management"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          VerticalAlignment="Center"/>
+                
+                <Button Grid.Column="1"
+                       Content="إضافة مستخدم / Add User"
+                       Command="{Binding CreateUserCommand}"
+                       Background="Green"
+                       Foreground="White"
+                       Padding="20,10"
+                       FontWeight="SemiBold"/>
+            </Grid>
+
+            <!-- Users List with Simple Actions -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20">
+                <StackPanel Spacing="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0"
+                                  Text="قائمة المستخدمين / Users List"
+                                  FontSize="16"
+                                  FontWeight="SemiBold"/>
+                        
+                        <Button Grid.Column="1"
+                               Content="تحديث / Refresh"
+                               Command="{Binding RefreshCommand}"
+                               Padding="15,5"/>
+                    </Grid>
+                    
+                    <!-- Users List with inline actions -->
+                    <ScrollViewer MaxHeight="500">
+                        <ItemsControl ItemsSource="{Binding Users}" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" 
+                                           BorderThickness="0,0,0,1" 
+                                           Padding="15"
+                                           Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="140"/>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <!-- User Info -->
+                                            <TextBlock Grid.Column="0" 
+                                                      Text="{Binding Id}" 
+                                                      VerticalAlignment="Center"
+                                                      FontWeight="Bold"
+                                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                            <TextBlock Grid.Column="1" 
+                                                      Text="{Binding Username}" 
+                                                      VerticalAlignment="Center"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                            <TextBlock Grid.Column="2" 
+                                                      Text="{Binding FullName}" 
+                                                      VerticalAlignment="Center"
+                                                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                            <TextBlock Grid.Column="3" 
+                                                      Text="{Binding Role, Converter={StaticResource RoleTextConverter}}" 
+                                                      VerticalAlignment="Center"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="{Binding Role, Converter={StaticResource RoleColorConverter}}"/>
+                                            <TextBlock Grid.Column="4" 
+                                                      Text="{Binding CreatedAt, StringFormat=yyyy-MM-dd}" 
+                                                      VerticalAlignment="Center"
+                                                      FontSize="12"
+                                                      Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                            
+                                            <!-- Action Buttons -->
+                                            <StackPanel Grid.Column="6" 
+                                                       Orientation="Horizontal" 
+                                                       Spacing="5"
+                                                       VerticalAlignment="Center">
+                                                <Button Content="تعديل"
+                                                       Command="{Binding DataContext.EditUserCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                       CommandParameter="{Binding}"
+                                                       Background="Blue"
+                                                       Foreground="White"
+                                                       Padding="10,5"
+                                                       FontSize="12"/>
+                                                <Button Content="حذف"
+                                                       Command="{Binding DataContext.DeleteUserCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                       CommandParameter="{Binding}"
+                                                       Background="Red"
+                                                       Foreground="White"
+                                                       Padding="10,5"
+                                                       FontSize="12"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    
+                    <!-- No users message -->
+                    <TextBlock Text="لا يوجد مستخدمين / No users found"
+                              HorizontalAlignment="Center"
+                              FontStyle="Italic"
+                              Foreground="Gray"
+                              IsVisible="{Binding HasUsers, Converter={StaticResource Not}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Loading indicator -->
+            <Border Background="LightBlue"
+                   BorderBrush="Blue"
+                   BorderThickness="1"
+                   CornerRadius="5"
+                   Padding="15"
+                   HorizontalAlignment="Center"
+                   IsVisible="{Binding IsLoading}">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="⟳" 
+                              FontSize="16"
+                              VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding StatusMessage}"
+                              VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

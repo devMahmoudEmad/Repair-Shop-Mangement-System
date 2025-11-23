@@ -1,0 +1,190 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:models="using:AbuEishaRepairShop.Desktop.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="650"
+             x:Class="AbuEishaRepairShop.Desktop.Views.EditUserDialog"
+             x:DataType="vm:EditUserDialogViewModel">
+
+    <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="30"
+            MaxWidth="500"
+            MinWidth="450">
+        <StackPanel Spacing="20">
+            <!-- Header -->
+            <TextBlock Text="تعديل المستخدم / Edit User"
+                      FontSize="20"
+                      FontWeight="Bold"
+                      HorizontalAlignment="Center"
+                      Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+
+            <!-- User ID Display -->
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                <TextBlock Text="رقم المستخدم / User ID:"
+                          FontWeight="SemiBold"
+                          Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                <TextBlock Text="{Binding UserId}"
+                          FontWeight="Bold"
+                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            </StackPanel>
+
+            <!-- User Information Form -->
+            <StackPanel Spacing="15">
+                <!-- Username (Read-only) -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="اسم المستخدم / Username"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding Username}"
+                            IsReadOnly="True"
+                            Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                            Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                    <TextBlock Text="لا يمكن تعديل اسم المستخدم / Username cannot be changed"
+                              FontSize="11"
+                              FontStyle="Italic"
+                              Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                </StackPanel>
+
+                <!-- Full Name -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="الاسم الكامل / Full Name *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding FullName}"
+                            Watermark="أدخل الاسم الكامل / Enter full name"
+                            IsEnabled="{Binding !IsLoading}"/>
+                    <TextBlock Text="{Binding FullNameError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasFullNameError}"/>
+                </StackPanel>
+
+                <!-- Role Selection -->
+                <StackPanel Spacing="5">
+                    <TextBlock Text="الصلاحية / Role *"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <ComboBox ItemsSource="{Binding AvailableRoles}"
+                             SelectedItem="{Binding SelectedRole}"
+                             IsEnabled="{Binding !IsLoading}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding RoleError}"
+                              Foreground="Red"
+                              FontSize="12"
+                              IsVisible="{Binding HasRoleError}"/>
+                </StackPanel>
+
+                <!-- Change Password Section -->
+                <Border Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                       BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                       BorderThickness="1"
+                       CornerRadius="5"
+                       Padding="15"
+                       Margin="0,10,0,0">
+                    <StackPanel Spacing="10">
+                        <CheckBox IsChecked="{Binding ChangePassword}"
+                                 Content="تغيير كلمة المرور / Change Password"
+                                 IsEnabled="{Binding !IsLoading}"/>
+                        
+                        <StackPanel IsVisible="{Binding ChangePassword}" Spacing="10">
+                            <!-- New Password -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="كلمة المرور الجديدة / New Password"
+                                          FontWeight="SemiBold"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBox Text="{Binding NewPassword}"
+                                        PasswordChar="*"
+                                        Watermark="أدخل كلمة المرور الجديدة / Enter new password"
+                                        IsEnabled="{Binding !IsLoading}"/>
+                                <TextBlock Text="{Binding NewPasswordError}"
+                                          Foreground="Red"
+                                          FontSize="12"
+                                          IsVisible="{Binding HasNewPasswordError}"/>
+                            </StackPanel>
+
+                            <!-- Confirm New Password -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="تأكيد كلمة المرور الجديدة / Confirm New Password"
+                                          FontWeight="SemiBold"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBox Text="{Binding ConfirmNewPassword}"
+                                        PasswordChar="*"
+                                        Watermark="أعد إدخال كلمة المرور الجديدة / Re-enter new password"
+                                        IsEnabled="{Binding !IsLoading}"/>
+                                <TextBlock Text="{Binding ConfirmNewPasswordError}"
+                                          Foreground="Red"
+                                          FontSize="12"
+                                          IsVisible="{Binding HasConfirmNewPasswordError}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- User Creation Info -->
+                <Border Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                       Padding="10"
+                       CornerRadius="5">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="معلومات إضافية / Additional Information"
+                                  FontWeight="SemiBold"
+                                  FontSize="14"
+                                  Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                        <TextBlock Text="{Binding CreatedAtDisplay}"
+                                  FontSize="12"
+                                  Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding LastLoginDisplay}"
+                                  FontSize="12"
+                                  Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Loading Indicator -->
+            <TextBlock Text="{Binding StatusMessage}"
+                      HorizontalAlignment="Center"
+                      Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                      FontStyle="Italic"
+                      IsVisible="{Binding IsLoading}"/>
+
+            <!-- Error Message -->
+            <Border Background="LightCoral"
+                   BorderBrush="Red"
+                   BorderThickness="1"
+                   CornerRadius="5"
+                   Padding="10"
+                   IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding ErrorMessage}"
+                          Foreground="White"
+                          TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Action Buttons -->
+            <StackPanel Orientation="Horizontal"
+                       HorizontalAlignment="Center"
+                       Spacing="15">
+                <Button Content="حفظ التغييرات / Save Changes"
+                       Command="{Binding SaveCommand}"
+                       IsEnabled="{Binding CanSave}"
+                       Background="Green"
+                       Foreground="White"
+                       Padding="25,10"
+                       MinWidth="120"/>
+                <Button Content="إلغاء / Cancel"
+                       Command="{Binding CancelCommand}"
+                       IsEnabled="{Binding !IsLoading}"
+                       Padding="25,10"
+                       MinWidth="100"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

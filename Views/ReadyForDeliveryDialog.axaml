@@ -1,0 +1,54 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        x:Class="AbuEishaRepairShop.Desktop.Views.ReadyForDeliveryDialog"
+        x:DataType="vm:ReadyForDeliveryDialogViewModel"
+        Title="خلص الجهاز"
+        MinWidth="450" MinHeight="350"
+        Width="600" Height="500"
+        MaxWidth="750" MaxHeight="700"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource ArabicFontFamily}">
+  <ScrollViewer>
+    <Border Padding="20" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+      <StackPanel Spacing="20">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+          <Image Source="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png" Width="24" Height="24"/>
+          <TextBlock Text="خلاص الجهاز جاهز للتسليم" FontSize="18" FontWeight="Bold"/>
+        </StackPanel>
+        <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" CornerRadius="5" Padding="15">
+          <TextBlock TextWrapping="Wrap" FontSize="12">ادخل تكلفة الاصلاح والملاحظات النهائية</TextBlock>
+        </Border>
+        <StackPanel Spacing="8">
+          <TextBlock Text="تكلفة الاصلاح" FontWeight="SemiBold"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding CostText, Mode=TwoWay}" Watermark="0.00" MinWidth="150" MaxWidth="200" FontSize="14" Padding="10,8" LostFocus="CostLostFocus"/>
+            <TextBlock Grid.Column="1" Text="جنيه" VerticalAlignment="Center" Margin="10,0,0,0"/>
+          </Grid>
+          <TextBlock Text="{Binding CostInputError}" Foreground="Red" FontSize="11" IsVisible="{Binding HasCostInputError}"/>
+          <TextBlock Text="{Binding DisplayFinalCost}" FontSize="12" FontWeight="SemiBold" Foreground="Green" HorizontalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Spacing="10">
+          <TextBlock Text="ملاحظات نهائية - إيه اللي اتصلح فعلاً:" FontWeight="SemiBold"/>
+          <TextBox Text="{Binding FinalNotes}" AcceptsReturn="True" MinHeight="100" MaxHeight="150" TextWrapping="Wrap" Watermark="مثال: تم تغيير الشاشة وإصلاح مشكلة الصوت وتنظيف الجهاز..." FontSize="12" Padding="10"/>
+          <TextBlock FontSize="10" HorizontalAlignment="Left"><Run Text="عدد الحروف: "/><Run Text="{Binding FinalNotes.Length}"/><Run Text="/1000"/></TextBlock>
+        </StackPanel>
+        <Grid Margin="0,15,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="15"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="خلاص جاهز" Command="{Binding MarkReadyCommand}" Background="Green" Foreground="White" Padding="15,12" FontWeight="SemiBold" FontSize="14" CornerRadius="5"/>
+          <Button Grid.Column="2" Content="إلغاء" Command="{Binding CancelCommand}" Background="Gray" Foreground="White" Padding="15,12" FontWeight="SemiBold" FontSize="14" CornerRadius="5"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</Window>

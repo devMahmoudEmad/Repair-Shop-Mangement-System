@@ -1,0 +1,104 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+        x:Class="AbuEishaRepairShop.Desktop.Views.WorkProgressDialog"
+        x:DataType="vm:WorkProgressDialogViewModel"
+        Title="ابدأ الشغل على الجهاز"
+        MinWidth="450" MinHeight="300"
+        Width="500" Height="400"
+        MaxWidth="700" MaxHeight="600"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource ArabicFontFamily}">
+
+    <Window.Resources>
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+    </Window.Resources>
+
+    <ScrollViewer>
+        <Border Padding="20" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+            <StackPanel Spacing="20">
+                <!-- Header -->
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                        <Image Source="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png" 
+                               Width="24" Height="24" 
+                               VerticalAlignment="Center"/>
+                        <TextBlock Text="ابدأ الشغل على الجهاز" 
+                                  FontSize="18" FontWeight="Bold" 
+                                  HorizontalAlignment="Center"
+                                  Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Instructions -->
+                <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                       CornerRadius="5" Padding="15">
+                    <TextBlock TextWrapping="Wrap" FontSize="12"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+                        اكتب ملاحظات عن العمل اللي هتعمله على الجهاز
+                    </TextBlock>
+                </Border>
+
+                <!-- Work Notes Input -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="ملاحظات الشغل" 
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBox Text="{Binding WorkNotes}" 
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            MinHeight="100"
+                            MaxHeight="200"
+                            Watermark="مثال: فحص الجهاز وتشخيص الاعطال..."
+                            FontSize="12"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+
+                <!-- Error Message -->
+                <Border Background="Red" CornerRadius="5" Padding="10"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}">
+                    <TextBlock Text="{Binding ErrorMessage}" 
+                              Foreground="White" 
+                              FontSize="12"
+                              TextWrapping="Wrap"
+                              FontWeight="SemiBold"/>
+                </Border>
+
+                <!-- Buttons -->
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                           Content="ابدأ الشغل"
+                           Command="{Binding StartWorkCommand}"
+                           Background="Green"
+                           Foreground="White"
+                           Padding="15,12"
+                           FontWeight="SemiBold"
+                           FontSize="14"
+                           HorizontalContentAlignment="Center"
+                           CornerRadius="5"/>
+
+                    <Button Grid.Column="2"
+                           Content="إلغاء"
+                           Command="{Binding CancelCommand}"
+                           Background="Gray"
+                           Foreground="White"
+                           Padding="15,12"
+                           FontWeight="SemiBold"
+                           FontSize="14"
+                           HorizontalContentAlignment="Center"
+                           CornerRadius="5"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>

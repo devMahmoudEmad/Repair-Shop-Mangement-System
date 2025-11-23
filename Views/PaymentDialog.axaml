@@ -1,0 +1,77 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        x:Class="AbuEishaRepairShop.Desktop.Views.PaymentDialog"
+        x:DataType="vm:PaymentDialogViewModel"
+        Title="تحصيل الفلوس"
+        MinWidth="480" MinHeight="420"
+        Width="620" Height="620"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource ArabicFontFamily}">
+  <ScrollViewer>
+    <Border Padding="20" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+      <StackPanel Spacing="18">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+          <Image Source="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png" Width="24" Height="24"/>
+          <TextBlock Text="تحصيل الفلوس" FontSize="18" FontWeight="Bold"/>
+        </StackPanel>
+        <Border Background="White" CornerRadius="6" Padding="12">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" FontSize="13"><Run Text="رقم الجهاز: " FontWeight="SemiBold"/><Run Text="{Binding DeviceNumber}"/><Run Text="   العميل: " FontWeight="SemiBold"/><Run Text="{Binding CustomerName}"/></TextBlock>
+            <StackPanel Grid.Column="1">
+              <TextBlock FontSize="14" FontWeight="Bold" Foreground="Blue"><Run Text="الإجمالي: "/><Run Text="{Binding DisplayTotalCost}"/></TextBlock>
+              <TextBlock FontSize="12" Foreground="Green"><Run Text="مدفوع: "/><Run Text="{Binding DisplayPaidAmount}"/></TextBlock>
+              <TextBlock FontSize="12" Foreground="Red"><Run Text="المتبقي: "/><Run Text="{Binding DisplayComputedRemaining}"/></TextBlock>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" CornerRadius="6" Padding="12">
+          <StackPanel Spacing="10">
+            <CheckBox IsChecked="{Binding IsDiscounted}" Content="اطبق خصم"/>
+            <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowDiscountInput}">
+              <TextBlock Text="مبلغ الخصم:" VerticalAlignment="Center"/>
+              <TextBox Text="{Binding DiscountAmount}" MinWidth="120" Watermark="0.00" LostFocus="DiscountLostFocus"/>
+              <TextBlock Text="جنيه" VerticalAlignment="Center"/>
+              <Button Content="خصم 5%" Command="{Binding Apply5PercentDiscountCommand}" Margin="8,0,0,0"/>
+              <Button Content="خصم 10%" Command="{Binding Apply10PercentDiscountCommand}" Margin="8,0,0,0"/>
+              <Button Content="الغاء" Command="{Binding ClearDiscountCommand}" Margin="8,0,0,0"/>
+            </StackPanel>
+            <TextBlock Text="{Binding DisplayNewRemainingAmount}" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+        <Border Background="White" CornerRadius="6" Padding="12">
+          <StackPanel Spacing="12">
+            <TextBlock Text="ادخل مبلغ الدفعة الحالية:"/>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBox Grid.Column="0" Text="{Binding PaymentAmount}" Watermark="0.00" LostFocus="PaymentLostFocus"/>
+              <TextBlock Grid.Column="1" Text="جنيه" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </Grid>
+            <WrapPanel HorizontalAlignment="Center">
+              <Button Content="ادفع المتبقي كله" Command="{Binding PayFullAmountCommand}" Background="Green" Foreground="White" Margin="4"/>
+              <Button Content="اعمل خصم" Command="{Binding ApplyDiscountCommand}" Background="Orange" Foreground="White" Margin="4"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="اتمم الدفعة" Command="{Binding PayCommand}" IsEnabled="{Binding IsValid}" Background="Green" Foreground="White" Padding="10"/>
+          <Button Grid.Column="2" Content="إلغاء" Command="{Binding CancelCommand}" Background="Gray" Foreground="White" Padding="10"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</Window>

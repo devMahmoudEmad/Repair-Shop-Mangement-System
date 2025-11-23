@@ -1,0 +1,273 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1300" d:DesignHeight="900"
+             x:Class="AbuEishaRepairShop.Desktop.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+  <UserControl.Resources>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- Card styling reused for both groups -->
+    <Style Selector="Border.statCard">
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Margin" Value="0,0,16,16"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BoxShadow" Value="0 1 4 0 #19000000"/>
+      <Setter Property="Width" Value="200"/>
+      <Setter Property="MinWidth" Value="180"/>
+    </Style>
+    <Style Selector="TextBlock.statVal">
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.statLabel">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#64748B"/>
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" Background="#F5F7FA">
+    <StackPanel Spacing="28" Margin="16,16" FlowDirection="RightToLeft">
+      <StackPanel.RenderTransform>
+        <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+      </StackPanel.RenderTransform>
+
+      <!-- Header centered -->
+      <StackPanel Spacing="4" HorizontalAlignment="Center" TextBlock.TextAlignment="Center">
+        <TextBlock Text="لوحة التحكم" FontSize="36" FontWeight="Bold" Foreground="#111827" />
+        <TextBlock Text="عرض سريع للأجهزة والإيرادات حسب النوع" FontSize="14" Foreground="#6B7280" />
+      </StackPanel>
+
+      <!-- Device Statistics Group -->
+      <Border Background="White" CornerRadius="24" Padding="18" BoxShadow="0 2 8 0 #1A000000">
+        <StackPanel>
+          <TextBlock Text="أداء الأجهزة" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,12" />
+          <WrapPanel FlowDirection="RightToLeft">
+            <Border Classes="statCard" Background="#FFFFFF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="الأجهزة النشطة" />
+                <TextBlock Classes="statVal" Text="{Binding TotalActiveDevices}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#FFF9F1">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="معلق" Foreground="#C2410C" />
+                <TextBlock Classes="statVal" Text="{Binding PendingDevices}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#EEF5FF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="قيد الإصلاح" Foreground="#1D4ED8" />
+                <TextBlock Classes="statVal" Text="{Binding InProgressDevices}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#ECFDF5">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="جاهز" Foreground="#047857" />
+                <TextBlock Classes="statVal" Text="{Binding ReadyDevicesCount}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#FDF2FA">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="متأخرة" Foreground="#BE185D" />
+                <TextBlock Classes="statVal" Text="{Binding OverdueDevicesCount}" />
+              </StackPanel>
+            </Border>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Financial Statistics Group -->
+      <Border Background="White" CornerRadius="24" Padding="18" BoxShadow="0 2 8 0 #1A000000">
+        <StackPanel>
+          <TextBlock Text="الإحصائيات المالية" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,12" />
+          <WrapPanel FlowDirection="RightToLeft">
+            <Border Classes="statCard" Background="#EFF6FF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="إيراد أجهزة اليوم" Foreground="#0369A1" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding TodayRevenue}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#EEF2FF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="مبيعات قطع الغيار" Foreground="#4338CA" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding PartsRevenue}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#ECFEFF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="خدمات الشحن" Foreground="#0E7490" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding RechargeRevenue}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#FFF7ED">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="إيرادات أخرى" Foreground="#B45309" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding OtherRevenue}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#F5F3FF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="إجمالي المبيعات" Foreground="#6D28D9" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding TotalSalesRevenue}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#FEF2F2">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="مدفوعات معلقة" Foreground="#DC2626" />
+                <TextBlock Classes="statVal" FontSize="24" Text="{Binding PendingPayments}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="statCard" Background="#FFFFFF">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="statLabel" Text="تحديث" Foreground="#4F46E5" />
+                <Button Command="{Binding RefreshCommand}" Background="#4F46E5" Foreground="White" CornerRadius="8" Padding="6,4" HorizontalAlignment="Stretch">تحديث</Button>
+              </StackPanel>
+            </Border>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Quick actions -->
+      <Border Background="White" CornerRadius="20" Padding="24" BoxShadow="0 2 8 0 #1A000000" HorizontalAlignment="Stretch">
+        <StackPanel Spacing="18" HorizontalAlignment="Center">
+          <TextBlock Text="إجراءات سريعة" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" />
+          <WrapPanel FlowDirection="RightToLeft" HorizontalAlignment="Center">
+            <Button Command="{Binding AddDeviceCommand}" Background="#059669" Foreground="White" Padding="26,14" CornerRadius="14" Width="240" MinWidth="200" Margin="0,0,16,12">
+              <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                <TextBlock Text="➕" FontSize="22" />
+                <TextBlock Text="إضافة جهاز جديد" FontSize="18" />
+              </StackPanel>
+            </Button>
+            <Button Command="{Binding AddSaleCommand}" Background="#2563EB" Foreground="White" Padding="26,14" CornerRadius="14" Width="260" MinWidth="200" Margin="0,0,16,12">
+              <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                <TextBlock Text="➕" FontSize="22" />
+                <TextBlock Text="إضافة عملية بيع / خدمة" FontSize="18" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Ready devices -->
+      <Border Background="White" CornerRadius="20" Padding="20" BoxShadow="0 2 8 0 #1A000000">
+        <StackPanel Spacing="18" HorizontalAlignment="Stretch">
+          <TextBlock Text="الأجهزة الجاهزة للتسليم" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" />
+          
+          <!-- Search box -->
+          <Border Background="#F8FAFC" CornerRadius="12" Padding="12" BorderBrush="#E2E8F0" BorderThickness="1">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="🔍" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
+              <TextBox Text="{Binding SearchText, Mode=TwoWay}" 
+                       Watermark="بحث في الأجهزة الجاهزة (رقم، اسم، هاتف، نوع، مشكلة)..."
+                       BorderThickness="0"
+                       Background="Transparent"
+                       Padding="8,6"/>
+            </DockPanel>
+          </Border>
+          
+          <TextBlock Text="{Binding ReadyDevices.Count, StringFormat='عدد الأجهزة الجاهزة: {0}'}" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center"/>
+          <ContentControl IsVisible="{Binding NoReadyDevices}">
+            <Border Background="#F1F5F9" CornerRadius="12" Padding="40" HorizontalAlignment="Stretch">
+              <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="لا توجد أجهزة جاهزة حالياً" FontSize="16" FontWeight="SemiBold" Foreground="#475569" />
+                <TextBlock Text="عند تجهيز الأجهزة ستظهر هنا لسهولة التسليم والتحصيل" FontSize="13" Foreground="#64748B" />
+              </StackPanel>
+            </Border>
+          </ContentControl>
+          <!-- Replaced DataGrid with ItemsControl list -->
+          <ScrollViewer Height="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" IsVisible="{Binding HasReadyDevices}">
+            <StackPanel>
+              <!-- Header Row -->
+              <Border Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="0,0,0,2" Padding="12,12">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" MinWidth="110"/>
+                    <ColumnDefinition Width="3*" MinWidth="150"/>
+                    <ColumnDefinition Width="2*" MinWidth="130"/>
+                    <ColumnDefinition Width="4*" MinWidth="180"/>
+                    <ColumnDefinition Width="2*" MinWidth="110"/>
+                    <ColumnDefinition Width="2*" MinWidth="110"/>
+                    <ColumnDefinition Width="2*" MinWidth="110"/>
+                    <ColumnDefinition Width="2*" MinWidth="130"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="التذكرة #" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="1" Text="العميل" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="2" Text="نوع الجهاز" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="3" Text="المشكلة" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="4" Text="التكلفة" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="5" Text="المدفوع" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="6" Text="المتبقي" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                  <TextBlock Grid.Column="7" Text="إجراءات" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#475569"/>
+                </Grid>
+              </Border>
+              
+              <!-- Items -->
+              <ItemsControl ItemsSource="{Binding ReadyDevices}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="12,10">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="2*" MinWidth="110"/>
+                          <ColumnDefinition Width="3*" MinWidth="150"/>
+                          <ColumnDefinition Width="2*" MinWidth="130"/>
+                          <ColumnDefinition Width="4*" MinWidth="180"/>
+                          <ColumnDefinition Width="2*" MinWidth="110"/>
+                          <ColumnDefinition Width="2*" MinWidth="110"/>
+                          <ColumnDefinition Width="2*" MinWidth="110"/>
+                          <ColumnDefinition Width="2*" MinWidth="130"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding TicketNumber}" FontWeight="Bold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                          <TextBlock Text="{Binding CustomerName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding CustomerPhone}" FontSize="11" Foreground="#64748B"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding DeviceType}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Grid.Column="3" Text="{Binding ReportedIssue}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2" FontSize="11" Opacity="0.8"/>
+                        <TextBlock Grid.Column="4" Text="{Binding Cost, Converter={StaticResource DecimalToEgpConverter}}" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="{Binding PaidAmount, Converter={StaticResource DecimalToEgpConverter}}" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="6" Text="{Binding RemainingAmount, Converter={StaticResource DecimalToEgpConverter}}" HorizontalAlignment="Center"/>
+                        <StackPanel Grid.Column="7" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                          <Button ToolTip.Tip="دفع" Command="{Binding DataContext.PayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Background="#3B82F6" Foreground="White" CornerRadius="6" Padding="8,4">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                              <TextBlock Text="💰" FontSize="14"/>
+                              <TextBlock Text="دفع" FontSize="12" FontWeight="SemiBold"/>
+                            </StackPanel>
+                          </Button>
+                          <Button ToolTip.Tip="تسليم" Command="{Binding DataContext.DeliverCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Background="#059669" Foreground="White" CornerRadius="6" Padding="8,4">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                              <TextBlock Text="✅" FontSize="14"/>
+                              <TextBlock Text="تسليم" FontSize="12" FontWeight="SemiBold"/>
+                            </StackPanel>
+                          </Button>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- pagination controls -->
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button Content="السابق" Command="{Binding PrevPageCommand}"/>
+            <TextBlock Text="{Binding CurrentPageIndex, StringFormat='الصفحة {0}', Converter={StaticResource AddOneConverter}}"/>
+            <TextBlock Text="{Binding TotalPages, StringFormat='من {0}'}"/>
+            <Button Content="التالي" Command="{Binding NextPageCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding LastUpdated, StringFormat='آخر تحديث: {0:yyyy/MM/dd HH:mm}'}" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

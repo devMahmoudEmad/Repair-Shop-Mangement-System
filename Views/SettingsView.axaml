@@ -1,0 +1,170 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+             x:Class="AbuEishaRepairShop.Desktop.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Spacing="25" Margin="25">
+            <!-- Header -->
+            <TextBlock Text="الإعدادات / Settings"
+                      FontSize="24"
+                      FontWeight="Bold"
+                      Margin="0,0,0,10"/>
+
+            <!-- User Information Section -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="25">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="معلومات المستخدم الحالي / Current User Information"
+                              FontSize="18"
+                              FontWeight="SemiBold"/>
+                    
+                    <TextBlock Text="{Binding CurrentUserInfo}" 
+                              FontSize="16"
+                              Margin="0,10"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Application Settings Section -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="25">
+                <StackPanel Spacing="20">
+                    <TextBlock Text="إعدادات التطبيق / Application Settings"
+                              FontSize="18"
+                              FontWeight="SemiBold"/>
+
+                    <!-- App Version -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" 
+                                  Text="إصدار التطبيق / App Version"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"/>
+                        
+                        <TextBlock Grid.Column="1" 
+                                  Text="{Binding AppVersion}"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"
+                                  FontWeight="SemiBold"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- System Information -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="25">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="معلومات النظام / System Information"
+                              FontSize="18"
+                              FontWeight="SemiBold"/>
+                    
+                    <TextBlock Text="Abu Eisha Phone Repair Shop Management System"
+                              FontSize="14"
+                              Opacity="0.8"/>
+                    
+                    <TextBlock Text="أبو عيشه"
+                              FontSize="14"
+                              Opacity="0.8"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Developer Information -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="12"
+                   Padding="25">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="معلومات المطور / Developer"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Developer identity -->
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="20" Background="#EEF2FF">
+                                <TextBlock Text="ME" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#3B82F6" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Mahmoud Emad" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="Full-Stack .NET Developer" FontSize="12" Foreground="#64748B"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Contact chips -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border Background="#EFF6FF" CornerRadius="999" Padding="10,6" Cursor="Hand" PointerPressed="Phone_OnPointerPressed">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="☎" Foreground="#3B82F6" FontSize="12"/>
+                                    <TextBlock Text="01270880911" Foreground="#1D4ED8" FontSize="12"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#ECFDF5" CornerRadius="999" Padding="10,6" Cursor="Hand" PointerPressed="Portfolio_OnPointerPressed">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="🔗" Foreground="#10B981" FontSize="12"/>
+                                    <TextBlock Text="Portfolio" Foreground="#059669" FontSize="12"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="يسعدني التعاون في مشاريعكم البرمجية ودعم تطبيقكم باستمرار." FontSize="12" Foreground="#94A3B8"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Backup & Restore Section -->
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                   BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="25"
+                   IsVisible="{Binding IsAdmin}">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="النسخ الاحتياطي والاستعادة"
+                              FontSize="18"
+                              FontWeight="SemiBold"/>
+                    <WrapPanel FlowDirection="RightToLeft">
+                        <Button Content="إنشاء نسخة احتياطية"
+                                Command="{Binding CreateBackupCommand}"
+                                Background="#9333EA"
+                                Foreground="White"
+                                Padding="20,10"
+                                Width="260"
+                                CornerRadius="10"
+                                Margin="0,0,10,0"/>
+                        <Button Content="استعادة نسخة"
+                                Command="{Binding RestoreBackupCommand}"
+                                Background="#DB2777"
+                                Foreground="White"
+                                Padding="20,10"
+                                Width="220"
+                                CornerRadius="10"
+                                Margin="0,0,10,0"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

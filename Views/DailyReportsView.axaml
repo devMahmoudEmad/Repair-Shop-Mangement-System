@@ -1,0 +1,32 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             x:Class="AbuEishaRepairShop.Desktop.Views.DailyReportsView"
+             x:DataType="vm:DailyReportsViewModel">
+  <ScrollViewer Padding="20" Background="#F5F7FA">
+    <StackPanel Spacing="12" Margin="0,8">
+      <TextBlock Text="التقارير اليومية" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+      <!-- Make headers visible and grid prominent even when empty -->
+      <DataGrid ItemsSource="{Binding Reports}"
+                AutoGenerateColumns="False"
+                MinHeight="320"
+                GridLinesVisibility="All"
+                HeadersVisibility="All"
+                CanUserSortColumns="True"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                HorizontalScrollBarVisibility="Auto">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="التاريخ" Binding="{Binding ReportDate, StringFormat=yyyy-MM-dd}" SortMemberPath="ReportDate"/>
+          <DataGridTextColumn Header="تصليح أجهزة" Binding="{Binding DeviceFixesTotal, StringFormat=F2}"/>
+          <DataGridTextColumn Header="قطع الغيار" Binding="{Binding PartsTotal, StringFormat=F2}"/>
+          <DataGridTextColumn Header="الشحن" Binding="{Binding RechargeTotal, StringFormat=F2}"/>
+          <DataGridTextColumn Header="أخرى" Binding="{Binding OthersTotal, StringFormat=F2}"/>
+          <DataGridTextColumn Header="الإجمالي" Binding="{Binding GrandTotal, StringFormat=F2}"/>
+        </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock Text="لا توجد تقارير بعد" HorizontalAlignment="Center" Margin="8" IsVisible="{Binding Reports.Count, Converter={StaticResource IntZeroToBoolConverter}}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

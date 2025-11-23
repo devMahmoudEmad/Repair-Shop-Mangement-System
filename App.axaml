@@ -1,0 +1,41 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AbuEishaRepairShop.Desktop.App"
+             xmlns:local="using:AbuEishaRepairShop.Desktop"
+             xmlns:converters="using:AbuEishaRepairShop.Desktop.Converters"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <converters:StatusColorConverter x:Key="StatusColorConverter"/>
+    <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+    <converters:BoolToPaymentTextConverter x:Key="BoolToPaymentTextConverter"/>
+    <converters:BoolToPaymentColorConverter x:Key="BoolToPaymentColorConverter"/>
+    <converters:PaymentStatusToTextConverter x:Key="PaymentStatusToTextConverter"/>
+    <converters:PaymentStatusToColorConverter x:Key="PaymentStatusToColorConverter"/>
+    <converters:DecimalToVisibilityConverter x:Key="DecimalToVisibilityConverter"/>
+    <converters:DecimalToEgpConverter x:Key="DecimalToEgpConverter"/>
+    <converters:AddOneConverter x:Key="AddOneConverter"/>
+    <converters:IntZeroToBoolConverter x:Key="IntZeroToBoolConverter"/>
+    <FontFamily x:Key="ArabicFontFamily">Microsoft Yahei UI, Tahoma, Arial Unicode MS, Traditional Arabic, Simplified Arabic, DejaVu Sans, Segoe UI, Arial, sans-serif</FontFamily>
+  </Application.Resources>
+  <Application.DataTemplates>
+    <local:ViewLocator/>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <FluentTheme />
+    <!-- Ensure DataGrid has proper styles/themes -->
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="TextBlock"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="Button"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="TextBox"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /><Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="Black" /><Setter Property="BorderBrush" Value="#E0E0E0" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="8" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+    <Style Selector="TextBox:focus"><Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="Black" /><Setter Property="BorderBrush" Value="#2196F3" /></Style>
+    <Style Selector="TextBox:pointerover"><Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="Black" /><Setter Property="BorderBrush" Value="#90CAF9" /></Style>
+    <Style Selector="ComboBox"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="CheckBox"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="Label"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="Window"><Setter Property="FlowDirection" Value="RightToLeft" /><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="UserControl"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /></Style>
+    <Style Selector="TextBox.ltr"><Setter Property="FlowDirection" Value="LeftToRight" /><Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="Black" /></Style>
+    <Style Selector="TextBlock.arabic"><Setter Property="TextAlignment" Value="Right" /><Setter Property="FlowDirection" Value="RightToLeft" /></Style>
+    <Style Selector="Window.dialog"><Setter Property="FontFamily" Value="{StaticResource ArabicFontFamily}" /><Setter Property="FlowDirection" Value="RightToLeft" /></Style>
+  </Application.Styles>
+</Application>

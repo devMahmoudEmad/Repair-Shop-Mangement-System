@@ -1,0 +1,43 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+             x:Class="AbuEishaRepairShop.Desktop.Views.InvoicesView"
+             x:DataType="vm:InvoicesViewModel">
+  <ScrollViewer Padding="16" FlowDirection="RightToLeft" Background="#F5F7FA">
+    <StackPanel Spacing="12" Margin="0,8">
+      <TextBlock Text="الفواتير" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+      <DockPanel>
+        <TextBox Width="220" Margin="0,0,8,0" Watermark="اسم العميل (اختياري)" Text="{Binding CustomerFilter, Mode=TwoWay}"/>
+        <TextBox Width="220" Margin="0,0,8,0" Watermark="بحث برقم الفاتورة" Text="{Binding InvoiceSearch, Mode=TwoWay}"/>
+        <Button Content="بحث" Command="{Binding SearchCommand}" Margin="8,0"/>
+      </DockPanel>
+      <DataGrid ItemsSource="{Binding Invoices}"
+                AutoGenerateColumns="False"
+                CanUserReorderColumns="False"
+                SelectedItem="{Binding SelectedInvoice, Mode=TwoWay}"
+                MinHeight="320"
+                GridLinesVisibility="All"
+                HeadersVisibility="All"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceId}" SortMemberPath="InvoiceId"/>
+          <DataGridTextColumn Header="رقم التذكرة" Binding="{Binding DeviceNumber}"/>
+          <DataGridTextColumn Header="العميل" Binding="{Binding Customer}"/>
+          <DataGridTextColumn Header="التاريخ" Binding="{Binding DateIssued, StringFormat=yyyy-MM-dd HH:mm}" SortMemberPath="DateIssued"/>
+          <DataGridTextColumn Header="الإجمالي" Binding="{Binding TotalAmount, StringFormat=F2}"/>
+          <DataGridTextColumn Header="الحالة" Binding="{Binding Status}"/>
+          <DataGridTemplateColumn Header="إجراءات">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <Button Content="إعادة طباعة" Command="{Binding DataContext.ReprintCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock Text="لا توجد فواتير" HorizontalAlignment="Center" Margin="8" IsVisible="{Binding Invoices.Count, Converter={StaticResource IntZeroToBoolConverter}}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,160 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:AbuEishaRepairShop.Desktop.ViewModels"
+        mc:Ignorable="d"
+        x:Class="AbuEishaRepairShop.Desktop.Views.MainWindow"
+        Width="1300" Height="800"
+        MinWidth="1000" MinHeight="650"
+        Title="{Binding WindowTitle}"
+        Icon="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png"
+        x:DataType="vm:MainWindowViewModel">
+  <Window.Styles>
+    <Style Selector="Button.navBtn">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Foreground" Value="#1F2937"/>
+    </Style>
+    <Style Selector="Button.navBtn:pointerover">
+      <Setter Property="Background" Value="#EEF2FF"/>
+    </Style>
+    <Style Selector="Button.navBtn:pressed">
+      <Setter Property="Background" Value="#E0E7FF"/>
+    </Style>
+
+    <!-- New: Link-like button styling for footer hyperlink -->
+    <Style Selector="Button.linkBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#6366F1"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+    <Style Selector="Button.linkBtn:pointerover">
+      <Setter Property="Foreground" Value="#4F46E5"/>
+    </Style>
+    <Style Selector="Button.linkBtn:pressed">
+      <Setter Property="Foreground" Value="#4338CA"/>
+    </Style>
+    <!-- Decorative pill border for footer chips -->
+    <Style Selector="Border.pill">
+      <Setter Property="Background" Value="#F8FAFC"/>
+      <Setter Property="CornerRadius" Value="999"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="BorderBrush" Value="#E5E7EB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+    <!-- Login simple mode -->
+    <ContentControl Content="{Binding CurrentView}" IsVisible="{Binding IsLoginVisible}"/>
+
+    <!-- Authenticated shell -->
+    <Grid IsVisible="{Binding IsAppShellVisible}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="260" MinWidth="220"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <!-- Side Navigation -->
+      <Border Grid.RowSpan="3" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0" BoxShadow="0 0 4 0 #1A000000">
+        <ScrollViewer Margin="18" VerticalScrollBarVisibility="Hidden">
+          <StackPanel Spacing="22">
+            <!-- Logo / App Name -->
+            <StackPanel Spacing="6" Margin="0,8,0,10">
+              <Image Source="avares://AbuEishaRepairShop.Desktop/Assets/img/logo.png" Width="64" Height="64" HorizontalAlignment="Center"/>
+              <TextBlock Text="مركز الصيانة" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- User Info -->
+            <Border Background="#F1F5F9" CornerRadius="12" Padding="12" >
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding CurrentUser.FullName}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding CurrentUser.Role}" FontSize="11" Foreground="#64748B"/>
+              </StackPanel>
+            </Border>
+
+            <!-- Navigation Items -->
+            <ItemsControl ItemsSource="{Binding NavigationItems}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Classes="navBtn" Command="{Binding Command}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Icon}" FontSize="18"/>
+                      <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Medium"/>
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Logout -->
+            <Button Content="تسجيل خروج" Command="{Binding LogoutCommand}" Background="#DC2626" Foreground="White" Padding="14,10" CornerRadius="10"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Top Bar (optional) -->
+      <Border Grid.Column="1" Background="#FFFFFF" Height="54" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+        <DockPanel Margin="16,0" LastChildFill="True" VerticalAlignment="Center">
+          <TextBlock Text="{Binding StatusText}" FontSize="14" Foreground="#374151" DockPanel.Dock="Right"/>
+        </DockPanel>
+      </Border>
+
+      <!-- Main Content -->
+      <Border Grid.Column="1" Grid.Row="1" Background="#F5F7FA">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ContentControl Content="{Binding CurrentView}" Margin="0"/>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Footer (updated) -->
+      <Border Grid.Column="1" Grid.Row="2" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="10,6" >
+        <DockPanel>
+          <!-- Right side: copyright -->
+          <TextBlock Text="© 2026 أبو عيشة" FontSize="11" Foreground="#6B7280" DockPanel.Dock="Right"/>
+
+          <!-- Left side: app meta + developer credit -->
+          <StackPanel Orientation="Vertical" Spacing="6" HorizontalAlignment="Left">
+            <!-- Developer credit row -->
+            <Border Classes="pill">
+              <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock Text="تم التطوير بواسطة:" FontSize="11" Foreground="#9CA3AF"/>
+                <Button Classes="linkBtn" Click="OnPortfolioClick" ToolTip.Tip="افتح معرض المطور">
+                  <TextBlock Text="mahmoud emad" FontSize="11" FontWeight="SemiBold"/>
+                </Button>
+                <TextBlock Text="•" FontSize="11" Foreground="#D1D5DB"/>
+                <Button Classes="linkBtn" Click="OnPhoneClick" ToolTip.Tip="نسخ رقم الهاتف">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="📞" FontSize="11"/>
+                    <TextBlock Text="01270880911" FontSize="11"/>
+                  </StackPanel>
+                </Button>
+                <TextBlock Text="•" FontSize="11" Foreground="#D1D5DB"/>
+                <Button Classes="linkBtn" Click="OnPortfolioClick" ToolTip.Tip="افتح المعرض الشخصي">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="المعرض الشخصي" FontSize="11"/>
+                    <TextBlock Text="↗" FontSize="11"/>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </Border>  
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
